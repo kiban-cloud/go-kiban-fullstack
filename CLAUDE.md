@@ -6,7 +6,7 @@ Guía para Claude Code al trabajar en cualquier proyecto que consuma este shared
 
 Cuando un cambio acá afecte a los consumidores (bump de versión, regla nueva, breaking change), revisar/propagar en todos. Repos locales hermanos (`../<repo>`):
 
-**Apps:** `consulta-por-kiban`, `crm-backend`, `datos-non-stop`, `kiban-cloud-backend`, `klin-backend`, `microservices`, `rekon-backend`, `reportalos-backend`, `workfloo-backend`.
+**Apps:** `consulta-por-kiban`, `crm-backend`, `datos-non-stop`, `feature-flags`, `kiban-cloud-backend`, `klin-backend`, `microservices`, `rekon-backend`, `reportalos-backend`, `workfloo-backend`.
 **Libs compartidas que también lo consumen:** `go-kiban`, `go-kiban-design-system`.
 
 Mantener esta lista al día cuando se agregue un proyecto nuevo.
