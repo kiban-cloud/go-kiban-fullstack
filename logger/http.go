@@ -279,9 +279,27 @@ func LogHttpInfo(ctx context.Context, info RequestInfo, isPanic bool) {
 		msg = errorWrapped.Error()
 		level = slog.LevelError
 	case info.Error != nil:
+		// El nivel lo manda el STATUS, no la presencia del error. Un 4xx es
+		// culpa de lo que llegó, no nuestra: un tope que corta, una
+		// contraseña equivocada o un formato inválido son el sistema
+		// haciendo su trabajo, y marcarlos ERROR entrena a todos a ignorar
+		// la señal que sí importa.
+		//
+		// Un error taggeado con status <400 SÍ queda en ERROR: es el caso
+		// de TagError, una degradación parcial que igual respondió 200. Ahí
+		// el error es justo lo que nadie vería de otro modo.
+		//
+		// Visto en datos-non-stop el 11-dic-2026: los 194 cortes de los
+		// topes de SMS de un intento de abuso entraron como ERROR, junto a
+		// los 47 errores 500 que sí eran nuestros.
 		errorWrapped = info.Error
 		msg = info.Error.Error()
-		level = slog.LevelError
+		switch {
+		case info.StatusCode >= 500 || info.StatusCode < 400:
+			level = slog.LevelError
+		default:
+			level = slog.LevelWarn
+		}
 	case info.StatusCode >= 500:
 		msg = "HTTP server error"
 		level = slog.LevelError
